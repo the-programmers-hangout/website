@@ -245,6 +245,7 @@ export interface ResourceHomeData {
   authors: Author[]
   createdAt: string
   title: string
+  lead?: string[]
   recommendedReading?: string[]
   externalResources?: IExternalResource[]
   timeToRead: number
@@ -267,6 +268,7 @@ export async function getResourceHomeData(
     authors: authorsFor(fm),
     createdAt: String(fm.created_at ?? ""),
     title: fm.title ?? "",
+    lead: fm.lead,
     recommendedReading: fm.recommended_reading,
     externalResources: fm.external_resources,
     timeToRead: makeReadingTime(raw),

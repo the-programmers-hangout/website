@@ -3,6 +3,9 @@ authors:
   - "shan#6094"
 created_at: 2020/07/18
 title: Projects
+lead:
+  - A community-curated list of projects and coding challenges that you can take on if you're out of ideas, want something to do, or just want to practice!
+  - If you don't like any of the ideas here and you have seriously looked through all of them, start evaluating the apps and websites you use on a daily basis. Find the flaws they have and the things you would change/add and work on your own version. Alternatively, try to come up with an idea that relates to a hobby you have.
 ---
 
 ###### Lists of project ideas

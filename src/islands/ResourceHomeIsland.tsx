@@ -27,7 +27,11 @@ export default function ResourceHomeIsland({
         recommendedReading={data.recommendedReading}
         externalResources={data.externalResources}
       >
-        <ResourcesHomeContent language={data.language} body={data.html} />
+        <ResourcesHomeContent
+          language={data.language}
+          body={data.html}
+          lead={data.lead}
+        />
       </Article>
     </Shell>
   )
