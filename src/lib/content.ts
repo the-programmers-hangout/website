@@ -262,7 +262,7 @@ export async function getResourceHomeData(
   return {
     relativePath: record.relativePath,
     language: category,
-    html: await renderMarkdown(raw),
+    html: await renderMarkdown(raw, { externalLinksInNewTab: true }),
     excerpt: makeExcerpt(raw),
     authors: authorsFor(fm),
     createdAt: String(fm.created_at ?? ""),

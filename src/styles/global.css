@@ -232,6 +232,39 @@
   filter: invert(0%);
 }
 
+/* Compact card grid for long lists of short items (e.g. project ideas).
+   Wrap the markdown list in <div class="idea-grid">; an *emphasised* tail on
+   an item renders as a muted note under it. */
+.idea-grid ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 6px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.markdown .idea-grid li,
+.resources-home-box .idea-grid li + li {
+  margin: 0;
+  padding: 8px 10px;
+  font-size: 15px;
+  line-height: 20px;
+  background: var(--main-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+}
+.idea-grid li em {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 17px;
+  font-style: normal;
+  color: color-mix(in oklch, var(--main-fg) 60%, transparent);
+}
+.resources-home-box .idea-grid a:not(.anchor) {
+  font-size: inherit;
+}
+
 /* Home menu items with the animated underline bar (ported from Home). */
 .home-menu-line {
   /* content-box so the hover padding expands the pill (Tailwind preflight

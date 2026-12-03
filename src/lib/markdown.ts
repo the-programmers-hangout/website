@@ -129,7 +129,24 @@ function highlight(code: Element, chain: Element[], parent: Element | null) {
   code.children = [{ type: "raw", value: html }]
 }
 
-function processor() {
+/** Open absolute http(s) links in a new tab, without handing it `window.opener`. */
+function rehypeExternalLinksNewTab() {
+  return (tree: HastRoot) => {
+    visit(tree, "element", (node: Element) => {
+      const href = node.tagName === "a" ? node.properties.href : undefined
+      if (typeof href !== "string" || !/^https?:\/\//i.test(href)) return
+      node.properties.target = "_blank"
+      node.properties.rel = ["noopener", "noreferrer"]
+    })
+  }
+}
+
+export interface RenderOptions {
+  /** Make external links open in a new tab (resource intro link lists). */
+  externalLinksInNewTab?: boolean
+}
+
+function processor({ externalLinksInNewTab = false }: RenderOptions = {}) {
   return unified()
     .use(remarkParse)
     .use(remarkGfm)
@@ -141,11 +158,15 @@ function processor() {
       properties: { className: ["anchor"] },
     })
     .use(rehypePrism)
+    .use(externalLinksInNewTab ? [rehypeExternalLinksNewTab] : [])
     .use(rehypeStringify, { allowDangerousHtml: true })
 }
 
-export async function renderMarkdown(raw: string): Promise<string> {
-  const file = await processor().process(preprocess(raw))
+export async function renderMarkdown(
+  raw: string,
+  options?: RenderOptions
+): Promise<string> {
+  const file = await processor(options).process(preprocess(raw))
   return String(file)
 }
 
