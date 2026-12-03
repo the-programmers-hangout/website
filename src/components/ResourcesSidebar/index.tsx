@@ -101,30 +101,41 @@ function Folder({ item }: { item: IFolder }) {
 }
 
 const FirstLevelFolder = memo(({ item }: { item: IFolder }) => {
-  const { setCurrent } = useSidebar()
-
-  const isProject = item.path.startsWith("/resources/projects")
+  const { setCurrent, setOpenOnMobile } = useSidebar()
 
   useMatchingPath(item.path, () => {
     setCurrent(item.title)
   })
 
-  const sortedChildren = childrenSort(item.children)
+  // The category heading itself links to the category's intro page, so the
+  // intro is not listed again as its own entry.
+  const intro = item.children.find(
+    (child) => child.type === "file" && child.title === "intro"
+  )
+  const sortedChildren = childrenSort(
+    item.children.filter((child) => child !== intro)
+  )
+  const headingClass =
+    "text-xl leading-[26px] font-bold tracking-[0.75px] text-sidebar-fg"
 
   return (
     <div className="flex w-full flex-col items-start gap-1 px-9">
-      <div className="text-xl leading-[26px] font-bold tracking-[0.75px] text-sidebar-fg">
-        {humanize(item.title)}
-      </div>
-      {sortedChildren
-        .filter((child) => {
-          // TODO: clean me up, temporary fix
-          if (isProject && child.title === "intro") return false
-          return true
-        })
-        .map((node) => (
+      {intro ? (
+        <AppLink
+          to={getPath(intro)}
+          className={cn(headingClass, "no-underline hover:underline")}
+          onClick={() => setOpenOnMobile(false)}
+        >
+          {humanize(item.title)}
+        </AppLink>
+      ) : (
+        <div className={headingClass}>{humanize(item.title)}</div>
+      )}
+      <div className="flex flex-col items-start gap-1 pl-4">
+        {sortedChildren.map((node) => (
           <Tree key={node.title + "-tree"} item={node} />
         ))}
+      </div>
     </div>
   )
 })
