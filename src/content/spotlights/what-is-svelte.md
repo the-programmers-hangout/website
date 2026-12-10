@@ -130,7 +130,7 @@ https://svelte.dev/examples#in-and-out
 ## Other resources
 
 - https://svelte.dev/
-- https://svelte.dev/tutorial/basics
+- https://svelte.dev/tutorial/svelte/welcome-to-svelte
 - https://egghead.io/playlists/getting-started-with-svelte-3-05a8541a
 - https://github.com/sveltejs/svelte
 - https://github.com/sveltejs/svelte/wiki/FAQ
